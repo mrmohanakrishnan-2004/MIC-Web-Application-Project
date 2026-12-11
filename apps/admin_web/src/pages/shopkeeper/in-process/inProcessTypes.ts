@@ -1,0 +1,151 @@
+export type InProcessService = {
+  orderId: string;
+  historicalOrderId?: string | null;
+  orderNumber: string;
+  serviceId: string | null;
+  serviceCode: string | null;
+  serviceName: string;
+  currentStage: string | null;
+  status: string | null;
+  orderEditVersion?: number;
+  totalDressCount?: number;
+  baseSubtotal?: number;
+  expressChargeTotal?: number;
+  finalTotal?: number;
+  paidAmount?: number;
+  balanceAmount?: number;
+  pieceCount: number;
+  subtotal: number;
+  priority: string | null;
+  expectedDeliveryAt: string | null;
+  expectedDeliveryTime: string | null;
+  actualDeliveryDate?: string | null;
+  deliveredAt?: string | null;
+  totalPaid?: number;
+  paymentStatus?: string | null;
+  paymentMethodSummary?: string | null;
+  items?: InProcessOrderItem[];
+};
+
+export type InProcessOrderItem = {
+  itemId: string;
+  garmentItemId: string | null;
+  serviceId: string | null;
+  customItemName: string | null;
+  garmentName: string;
+  quantity: number;
+  unitPrice: number;
+  lineTotal?: number;
+  amount: number;
+  stainCount: number;
+  notes: string | null;
+  isCustomItem: boolean;
+  priceSource: string | null;
+  baseUnitPrice: number;
+  expressChargeUnit?: number;
+  expressChargeRate?: number | null;
+  systemCalculatedUnitPrice?: number;
+  finalUnitPrice: number;
+  baseLineTotal?: number;
+  expressChargeTotal?: number;
+  finalLineTotal?: number;
+  priceOverrideReason?: string | null;
+};
+
+export type InProcessBatch = {
+  orderBatchId: string;
+  historicalOrderId?: string | null;
+  operationalOrderId?: string | null;
+  operationalOrderNumber?: string | null;
+  isServiceOrderRow?: boolean;
+  isHistorical?: boolean;
+  isFabkleanProvenanceConfirmed?: boolean;
+  actionCapabilities?: {
+    canMarkReady: boolean;
+    canPrintBagTags: boolean;
+    canPrintGarmentTags: boolean;
+  };
+  isGlobalSearch?: boolean;
+  isGlobalSearchHydrated?: boolean;
+  isExactGlobalSearch?: boolean;
+  detailsLoadError?: string | null;
+  paymentUnavailable?: boolean;
+  searchKind?: string | null;
+  includeCustomerHistory?: boolean;
+  isExpress?: boolean;
+  placedAt: string;
+  batchUpdatedAt?: string | null;
+  orderDate: string;
+  bagCount: number;
+  createdByEmployeeName: string | null;
+  createdByEmployeeCode: string | null;
+  createdByEmployeeRole: string | null;
+  editCount: number;
+  lastEditedAt: string | null;
+  lastEditedByName: string | null;
+  lastEditedByCode: string | null;
+  lastEditedByRole: string | null;
+  customerName: string;
+  customerMobile: string;
+  customerAddress: string;
+  branchId: string;
+  branchName: string;
+  originBranchId?: string | null;
+  currentLocationBranchId?: string | null;
+  currentLocationBranchName?: string | null;
+  transferStatus?: string | null;
+  deliveryType: string;
+  expectedDeliveryAt: string | null;
+  expectedDeliveryTime: string | null;
+  actualDeliveryDate?: string | null;
+  deliveredAt?: string | null;
+  notes: string | null;
+  overallStage: string;
+  batchStatus: string;
+  paymentStatus: string;
+  totalPaid: number;
+  balanceAmount: number;
+  grandTotal: number;
+  batchTotalPaid?: number;
+  batchBalanceAmount?: number;
+  batchGrandTotal?: number;
+  paymentMethodSummary?: string | null;
+  totalPieces: number;
+  orderIds: string[];
+  services: InProcessService[];
+  serviceOrders: InProcessService[];
+};
+
+export type InProcessSummary = {
+  totalBatches: number;
+  inProcess: number;
+  ready: number;
+  pendingPayment: number;
+};
+
+export type InProcessFilters = {
+  search: string;
+  dateFrom: string;
+  dateTo: string;
+  stage: string;
+  serviceId: string;
+  paymentStatus: string;
+  deliveryType: string;
+  branchId: string;
+  sortBy: 'placed' | 'delivery' | 'customer' | 'total' | 'stage';
+  sortDirection: 'asc' | 'desc';
+  page: number;
+  pageSize: number;
+};
+
+export type InProcessResult = {
+  rows: InProcessBatch[];
+  totalCount: number;
+  summary: InProcessSummary;
+};
+
+export type BranchFilterOption = {
+  id: string;
+  branchCode?: string;
+  branchName: string;
+};

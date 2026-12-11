@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistics — MIC Laundry Management System</title>
+  <link rel="stylesheet" href="/owner-finance/design.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<style>body[data-loading] main{visibility:hidden}</style></head>
+<body data-loading="true" class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="w-full lg:w-60 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant lg:min-h-[1024px] flex flex-col justify-between p-gutter-md gap-gutter-lg" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between lg:justify-start gap-gutter-sm px-2 py-1">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_laundry_service</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">MIC Laundry</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Management System</p>
+            </div>
+          </div>
+          <span class="lg:hidden inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Owner</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="/" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="/orders" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Orders</span>
+          </a>
+          <a href="/customers" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="/reports/pnl" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Reports &amp; P&amp;L</span>
+          </a>
+          <a href="/settings" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm px-2">
+          <div class="w-8 h-8 rounded-full bg-light-surface-container-high text-light-on-surface flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">AM</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg" data-owner-name>Owner</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Owner • All Branches</p>
+          </div>
+        </div>
+        <div class="px-2 py-1.5 rounded bg-light-surface-container-low flex items-center justify-between">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Timezone</span>
+          <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Asia/Kolkata</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header & Filter Strip -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+          <div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Profit &amp; Loss and Statistics</h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Staging Environment</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">
+              MTD Comparison: <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">01–05 Dec 2026</span> vs <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">01–05 Nov 2026</span> (Same Elapsed Days)
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <select aria-label="Filter by branch" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md py-2 pl-3 pr-8 focus:border-light-primary focus:ring-light-primary">
+              <option value="all">All Branches</option>
+
+
+            </select>
+
+            <select aria-label="Filter by period" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md py-2 pl-3 pr-8 focus:border-light-primary focus:ring-light-primary">
+              <option value="daily">Daily View</option>
+              <option value="monthly" selected>Monthly View (Dec 2026)</option>
+              <option value="custom">Custom Range</option>
+            </select>
+
+            <!-- COMPONENT: tabs-with-icon -->
+            <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+              <div role="tablist" aria-label="View mode" class="inline-flex items-center p-1 rounded bg-light-surface-container-low border border-light-outline-variant">
+                <button role="tab" id="view-charts" aria-selected="true" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bar_chart</span>
+                  <span data-design-text-token="label-sm">Charts</span>
+                </button>
+                <button role="tab" id="view-table" aria-selected="false" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_rows</span>
+                  <span data-design-text-token="label-sm">Table</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm"><label class="font-label text-label-sm">From <input id="range-from" aria-label="From Date" type="date" class="rounded border-light-outline-variant text-body-md"></label><label class="font-label text-label-sm">To <input id="range-to" aria-label="To Date" type="date" class="rounded border-light-outline-variant text-body-md"></label><button id="range-apply" class="px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Apply Dates</button></div><!-- Module Sub-navigation Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full -mb-gutter-md">
+          <div role="tablist" aria-label="P&amp;L and Statistics sections" class="flex items-center gap-gutter-sm overflow-x-auto">
+            <a href="/reports/pnl" role="tab" aria-selected="false" class="px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Overview</span>
+            </a>
+            <a href="/reports/statistics" role="tab" aria-selected="true" class="px-4 py-3 border-b-2 border-light-primary text-light-primary font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Statistics</span>
+            </a>
+            <a href="/reports/expenses" role="tab" aria-selected="false" class="px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Expense Register</span>
+            </a>
+            <a href="/reports/piece-rate" role="tab" aria-selected="false" class="px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Piece-Rate Register</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Statistics Content -->
+      <main class="p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-section">
+        <!-- Charts Row 1: Sales vs Collections & Profit/Loss Trend -->
+        <div id="charts-panel" class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Sales vs Collections Line Chart -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sales vs Collections</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Daily fulfilled net sales vs dated net collections (INR)</p>
+              </div>
+              <div class="flex items-center gap-gutter-md font-label text-label-sm">
+                <span class="inline-flex items-center gap-1.5 text-light-primary" data-design-text-token="label-sm"><span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span> Net Sales</span>
+                <span class="inline-flex items-center gap-1.5 text-success" data-design-text-token="label-sm"><span class="w-2.5 h-2.5 rounded-full bg-success"></span> Collections</span>
+              </div>
+            </header>
+
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 560 220" class="w-full h-56" role="img" aria-label="Sales versus Collections line chart for 01 Dec to 05 Dec">
+                <!-- Gridlines -->
+                <line x1="50" y1="30" x2="540" y2="30" stroke="#E0E3E5" stroke-dasharray="4 4"></line>
+                <line x1="50" y1="80" x2="540" y2="80" stroke="#E0E3E5" stroke-dasharray="4 4"></line>
+                <line x1="50" y1="130" x2="540" y2="130" stroke="#E0E3E5" stroke-dasharray="4 4"></line>
+                <line x1="50" y1="180" x2="540" y2="180" stroke="#BFC8CD"></line>
+                <!-- Y-axis labels -->
+                <text x="42" y="34" text-anchor="end" fill="#3F484C" font-size="11">₹40k</text>
+                <text x="42" y="84" text-anchor="end" fill="#3F484C" font-size="11">₹30k</text>
+                <text x="42" y="134" text-anchor="end" fill="#3F484C" font-size="11">₹20k</text>
+                <text x="42" y="184" text-anchor="end" fill="#3F484C" font-size="11">₹0</text>
+                <!-- Net Sales Line -->
+                <polyline fill="none" stroke="#00566C" stroke-width="2.5" points="90,95 195,70 300,105 405,62 510,73"></polyline>
+                <!-- Collections Line -->
+                <polyline fill="none" stroke="#15803D" stroke-width="2.5" stroke-dasharray="6 3" points="90,110 195,88 300,92 405,78 510,85"></polyline>
+                <!-- Data points with tooltips -->
+                <circle cx="90" cy="95" r="4" fill="#00566C"><title>01 Dec Net Sales: ₹27,100.00</title></circle>
+                <circle cx="195" cy="70" r="4" fill="#00566C"><title>02 Dec Net Sales: ₹32,400.00</title></circle>
+                <circle cx="300" cy="105" r="4" fill="#00566C"><title>03 Dec Net Sales: ₹24,850.00</title></circle>
+                <circle cx="405" cy="62" r="4" fill="#00566C"><title>04 Dec Net Sales: ₹32,500.00</title></circle>
+                <circle cx="510" cy="73" r="4" fill="#00566C"><title>05 Dec Net Sales: ₹31,400.00</title></circle>
+
+                <circle cx="90" cy="110" r="4" fill="#15803D"><title>01 Dec Collections: ₹24,000.00</title></circle>
+                <circle cx="195" cy="88" r="4" fill="#15803D"><title>02 Dec Collections: ₹28,100.00</title></circle>
+                <circle cx="300" cy="92" r="4" fill="#15803D"><title>03 Dec Collections: ₹26,900.00</title></circle>
+                <circle cx="405" cy="78" r="4" fill="#15803D"><title>04 Dec Collections: ₹24,500.00</title></circle>
+                <circle cx="510" cy="85" r="4" fill="#15803D"><title>05 Dec Collections: ₹28,900.00</title></circle>
+
+                <!-- X-axis labels -->
+                <text x="90" y="202" text-anchor="middle" fill="#3F484C" font-size="11">01 Dec</text>
+                <text x="195" y="202" text-anchor="middle" fill="#3F484C" font-size="11">02 Dec</text>
+                <text x="300" y="202" text-anchor="middle" fill="#3F484C" font-size="11">03 Dec</text>
+                <text x="405" y="202" text-anchor="middle" fill="#3F484C" font-size="11">04 Dec</text>
+                <text x="510" y="202" text-anchor="middle" fill="#3F484C" font-size="11">05 Dec</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Profit/Loss Trend Bar Chart (with Zero Line & Pending Gap) -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Profit / Loss Trend</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Visible zero line • Pending periods left as gaps (never ₹0)</p>
+              </div>
+              <div class="flex items-center gap-gutter-md font-label text-label-sm">
+                <span class="inline-flex items-center gap-1.5 text-success" data-design-text-token="label-sm"><span class="w-2.5 h-2.5 rounded-sm bg-success"></span> Profit</span>
+                <span class="inline-flex items-center gap-1.5 text-light-error" data-design-text-token="label-sm"><span class="w-2.5 h-2.5 rounded-sm bg-light-error"></span> Loss</span>
+              </div>
+            </header>
+
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 560 220" class="w-full h-56" role="img" aria-label="Profit and Loss bar chart with zero line and pending gap">
+                <!-- Zero line at y=130 -->
+                <line x1="50" y1="40" x2="540" y2="40" stroke="#E0E3E5" stroke-dasharray="4 4"></line>
+                <line x1="50" y1="85" x2="540" y2="85" stroke="#E0E3E5" stroke-dasharray="4 4"></line>
+                <line x1="50" y1="130" x2="540" y2="130" stroke="#181C1E" stroke-width="1.5"></line>
+                <line x1="50" y1="175" x2="540" y2="175" stroke="#E0E3E5" stroke-dasharray="4 4"></line>
+
+                <text x="42" y="44" text-anchor="end" fill="#3F484C" font-size="11">+₹20k</text>
+                <text x="42" y="89" text-anchor="end" fill="#3F484C" font-size="11">+₹10k</text>
+                <text x="42" y="134" text-anchor="end" fill="#181C1E" font-size="11" font-weight="600">₹0</text>
+                <text x="42" y="179" text-anchor="end" fill="#BA1A1A" font-size="11">-₹10k</text>
+
+                <!-- Bars -->
+                <rect x="72" y="75" width="36" height="55" rx="4" fill="#15803D"><title>01 Dec P&amp;L: +₹12,200.00</title></rect>
+                <rect x="177" y="52" width="36" height="78" rx="4" fill="#15803D"><title>02 Dec P&amp;L: +₹17,300.00</title></rect>
+                <!-- Loss bar below zero line -->
+                <rect x="282" y="130" width="36" height="24" rx="4" fill="#BA1A1A"><title>03 Dec P&amp;L: -₹5,300.00 (Heavy utility allocation)</title></rect>
+                <rect x="387" y="50" width="36" height="80" rx="4" fill="#15803D"><title>04 Dec P&amp;L: +₹17,800.00</title></rect>
+                <!-- Pending gap for 05 Dec -->
+                <rect x="492" y="70" width="36" height="60" rx="4" fill="none" stroke="#B45309" stroke-width="1.5" stroke-dasharray="4 3"><title>05 Dec P&amp;L: Pending Expense Coverage</title></rect>
+                <text x="510" y="104" text-anchor="middle" fill="#B45309" font-size="10" font-weight="600">Pending</text>
+
+                <text x="90" y="202" text-anchor="middle" fill="#3F484C" font-size="11">01 Dec</text>
+                <text x="195" y="202" text-anchor="middle" fill="#3F484C" font-size="11">02 Dec</text>
+                <text x="300" y="202" text-anchor="middle" fill="#3F484C" font-size="11">03 Dec</text>
+                <text x="405" y="202" text-anchor="middle" fill="#3F484C" font-size="11">04 Dec</text>
+                <text x="510" y="202" text-anchor="middle" fill="#B45309" font-size="11">05 Dec</text>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <!-- Exact Values Table View (toggled by Charts / Table switch) -->
+        <section id="stats-table-panel" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Daily Exact Values Table</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant">Date</th>
+                  <th class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant text-right">Net Sales</th>
+                  <th class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant text-right">Net Collections</th>
+                  <th class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant text-right">Allocated Expenses</th>
+                  <th class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant text-right">Operating P&amp;L</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant tabular-nums">
+                <tr><td class="px-4 py-3">01 Dec 2026</td><td class="px-4 py-3 text-right">₹27,100.00</td><td class="px-4 py-3 text-right">₹24,000.00</td><td class="px-4 py-3 text-right">₹14,900.00</td><td class="px-4 py-3 text-right text-success">₹12,200.00</td></tr>
+                <tr><td class="px-4 py-3">02 Dec 2026</td><td class="px-4 py-3 text-right">₹32,400.00</td><td class="px-4 py-3 text-right">₹28,100.00</td><td class="px-4 py-3 text-right">₹15,100.00</td><td class="px-4 py-3 text-right text-success">₹17,300.00</td></tr>
+                <tr><td class="px-4 py-3">03 Dec 2026</td><td class="px-4 py-3 text-right">₹24,850.00</td><td class="px-4 py-3 text-right">₹26,900.00</td><td class="px-4 py-3 text-right">₹30,150.00</td><td class="px-4 py-3 text-right text-light-error">-₹5,300.00</td></tr>
+                <tr><td class="px-4 py-3">04 Dec 2026</td><td class="px-4 py-3 text-right">₹32,500.00</td><td class="px-4 py-3 text-right">₹24,500.00</td><td class="px-4 py-3 text-right">₹14,700.00</td><td class="px-4 py-3 text-right text-success">₹17,800.00</td></tr>
+                <tr><td class="px-4 py-3">05 Dec 2026</td><td class="px-4 py-3 text-right">₹31,400.00</td><td class="px-4 py-3 text-right">₹28,900.00</td><td class="px-4 py-3 text-right text-warning">Pending</td><td class="px-4 py-3 text-right text-light-on-surface-variant">— (Pending)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Row 2: Expense Breakdown & Branch Comparison -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Expense Breakdown Horizontal Bars -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Expense Breakdown</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Fixed salary and piece-rate ironing shown separately in salary detail</p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-body-md">
+                  <span data-design-text-token="body-md">Employee Salary — Fixed</span>
+                  <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">₹34,200.00</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-light-primary rounded-full" style="width: 46%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-body-md">
+                  <span data-design-text-token="body-md">Employee Salary — Piece-Rate Ironing</span>
+                  <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">₹6,420.00</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-brand-teal rounded-full" style="width: 14%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-body-md">
+                  <span data-design-text-token="body-md">Shop Rent</span>
+                  <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">₹22,000.00</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-light-secondary rounded-full" style="width: 30%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-body-md">
+                  <span data-design-text-token="body-md">Electricity Bill</span>
+                  <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">₹8,400.00</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-warning rounded-full" style="width: 18%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between font-body text-body-md">
+                  <span data-design-text-token="body-md">Other Expenses (Water Bill &amp; Supplies)</span>
+                  <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">₹3,800.00</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-light-outline rounded-full" style="width: 8%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Branch Comparison -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Branch Comparison</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Net sales, allocated expenses, and P&amp;L with coverage indicator</p>
+            </header>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th class="px-3 py-2.5 font-label text-label-sm uppercase text-light-on-surface-variant">Branch</th>
+                    <th class="px-3 py-2.5 font-label text-label-sm uppercase text-light-on-surface-variant">Coverage</th>
+                    <th class="px-3 py-2.5 font-label text-label-sm uppercase text-light-on-surface-variant text-right">Net Sales</th>
+                    <th class="px-3 py-2.5 font-label text-label-sm uppercase text-light-on-surface-variant text-right">Expenses</th>
+                    <th class="px-3 py-2.5 font-label text-label-sm uppercase text-light-on-surface-variant text-right">P&amp;L</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant tabular-nums">
+                  <tr>
+                    <td class="px-3 py-3 font-label text-label-lg">Branch A — Main</td>
+                    <td class="px-3 py-3"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Complete</span></td>
+                    <td class="px-3 py-3 text-right">₹92,400.00</td>
+                    <td class="px-3 py-3 text-right">₹45,560.00</td>
+                    <td class="px-3 py-3 text-right text-success font-label text-label-lg">₹46,840.00</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-3 font-label text-label-lg">Branch B — West</td>
+                    <td class="px-3 py-3"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Complete</span></td>
+                    <td class="px-3 py-3 text-right">₹55,850.00</td>
+                    <td class="px-3 py-3 text-right">₹29,260.00</td>
+                    <td class="px-3 py-3 text-right text-success font-label text-label-lg">₹26,590.00</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-3 font-label text-label-lg">Shared Overhead</td>
+                    <td class="px-3 py-3"><span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending Split</span></td>
+                    <td class="px-3 py-3 text-right text-light-on-surface-variant">—</td>
+                    <td class="px-3 py-3 text-right">₹4,200.00</td>
+                    <td class="px-3 py-3 text-right text-light-on-surface-variant">Unallocated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 3: Ironing Productivity & Payment Statistics -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Ironing Productivity -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ironing Productivity</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Approved piece-rate output &amp; pending entries</p>
+              </div>
+              <a href="/reports/piece-rate" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Open Register →</a>
+            </header>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="p-3 rounded bg-light-surface-container-low">
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Approved Pieces</p>
+                <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1" data-design-text-token="headline-md">2,140</p>
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low">
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Approved Wages</p>
+                <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1" data-design-text-token="headline-md">₹6,420.00</p>
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low">
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Weighted Avg / Pc</p>
+                <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1" data-design-text-token="headline-md">₹3.00</p>
+              </div>
+              <div class="p-3 rounded bg-warning-container">
+                <p class="font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">Pending Entries</p>
+                <p class="font-headline text-headline-md text-on-warning-container tabular-nums mt-1" data-design-text-token="headline-md">2</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Payment Statistics -->
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Payment Statistics</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Balance cutoff: 05 Dec 2026, 23:59 IST</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">184 Orders</span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="p-3 rounded bg-success-container">
+                <p class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Paid Orders</p>
+                <p class="font-headline text-headline-md text-on-success-container tabular-nums mt-1" data-design-text-token="headline-md">152</p>
+              </div>
+              <div class="p-3 rounded bg-warning-container">
+                <p class="font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">Partially Paid</p>
+                <p class="font-headline text-headline-md text-on-warning-container tabular-nums mt-1" data-design-text-token="headline-md">19</p>
+              </div>
+              <div class="p-3 rounded bg-light-error-container">
+                <p class="font-label text-label-sm text-light-on-error-container" data-design-text-token="label-sm">Unpaid Orders</p>
+                <p class="font-headline text-headline-md text-light-on-error-container tabular-nums mt-1" data-design-text-token="headline-md">13</p>
+              </div>
+              <div class="p-3 rounded bg-light-surface-container-low">
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Outstanding</p>
+                <p class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1" data-design-text-token="headline-md">₹28,950</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+
+
+<script src="/owner-finance/runtime.js"></script></body></html>

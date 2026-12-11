@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Register — MIC Laundry Management System</title>
+  <link rel="stylesheet" href="/owner-finance/design.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<style>body[data-loading] main{visibility:hidden}</style></head>
+<body data-loading="true" class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside class="w-full lg:w-60 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant lg:min-h-[1024px] flex flex-col justify-between p-gutter-md gap-gutter-lg" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between lg:justify-start gap-gutter-sm px-2 py-1">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_laundry_service</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">MIC Laundry</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Management System</p>
+            </div>
+          </div>
+          <span class="lg:hidden inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Owner</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="/" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="/orders" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Orders</span>
+          </a>
+          <a href="/customers" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="/reports/pnl" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Reports &amp; P&amp;L</span>
+          </a>
+          <a href="/settings" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <div class="flex items-center gap-gutter-sm px-2">
+          <div class="w-8 h-8 rounded-full bg-light-surface-container-high text-light-on-surface flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">AM</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg" data-owner-name>Owner</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Owner • Expense Admin</p>
+          </div>
+        </div>
+        <div class="px-2 py-1.5 rounded bg-light-surface-container-low flex items-center justify-between">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Timezone</span>
+          <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Asia/Kolkata</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+          <div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Expense Register</h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Staging Environment</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">
+              Fixed salaries, rent, utilities, and shared allocations • Deterministic daily spread &amp; cross-month splits
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button id="btn-template" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Download Template</span>
+            </button>
+
+            <button id="btn-import-open" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg">Import Excel</span>
+            </button>
+
+            <!-- COMPONENT: button-primary -->
+            <button id="btn-add-expense" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">+ Add Expense</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Module Sub-navigation Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full -mb-gutter-md">
+          <div role="tablist" aria-label="P&amp;L and Statistics sections" class="flex items-center gap-gutter-sm overflow-x-auto">
+            <a href="/reports/pnl" role="tab" aria-selected="false" class="px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Overview</span>
+            </a>
+            <a href="/reports/statistics" role="tab" aria-selected="false" class="px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Statistics</span>
+            </a>
+            <a href="/reports/expenses" role="tab" aria-selected="true" class="px-4 py-3 border-b-2 border-light-primary text-light-primary font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Expense Register</span>
+            </a>
+            <a href="/reports/piece-rate" role="tab" aria-selected="false" class="px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Piece-Rate Register</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-gutter-md lg:p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-section">
+        <!-- Category & Branch Filters -->
+        <section aria-label="Expense filters" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <select id="exp-filter-cat" aria-label="Filter by category" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md py-2 pl-3 pr-8 focus:border-light-primary focus:ring-light-primary">
+              <option value="all">All Categories</option>
+              <option value="Employee Salary">Employee Salary</option>
+              <option value="Shop Rent">Shop Rent</option>
+              <option value="Electricity Bill">Electricity Bill</option>
+              <option value="Other Expenses">Other Expenses (Water / Misc)</option>
+            </select>
+
+            <select id="exp-filter-branch" aria-label="Filter by branch" class="rounded border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md py-2 pl-3 pr-8 focus:border-light-primary focus:ring-light-primary">
+              <option value="all">All Branches + Shared</option>
+
+
+
+            </select>
+          </div>
+
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Live staging records • Missing costs keep P&amp;L pending
+          </p>
+        </section>
+
+        <!-- Expense Register Table -->
+        <!-- COMPONENT: table-interactive -->
+        <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr class="whitespace-nowrap">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant"><span data-design-text-token="label-sm">Category</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant"><span data-design-text-token="label-sm">Role / Description</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant"><span data-design-text-token="label-sm">Branch / Split</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant"><span data-design-text-token="label-sm">Covered Period</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant"><span data-design-text-token="label-sm">Bill / Ref #</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Amount (INR)</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant"><span data-design-text-token="label-sm">Status</span></th>
+                </tr>
+              </thead>
+              <tbody id="expense-tbody" class="divide-y divide-light-outline-variant tabular-nums"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+<div id="import-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="import-title"><div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-2xl w-full p-gutter-lg shadow-xl flex flex-col gap-gutter-md" style="max-height:90dvh;overflow:auto"><header class="flex items-center justify-between"><h2 id="import-title" class="font-headline text-headline-md">Excel Import Preview &amp; Validation</h2><button id="btn-import-close" aria-label="Close modal">×</button></header><p class="text-body-sm">Choose the completed template. Invalid and duplicate rows are excluded; validated rows are committed atomically with stable idempotency keys.</p><input id="expense-file" type="file" accept=".xlsx" aria-label="Expense Excel file"><div id="import-preview-area" class="overflow-x-auto"></div><footer class="flex justify-end gap-gutter-sm"><button id="btn-import-cancel" class="px-4 py-2 rounded border border-light-outline-variant">Cancel</button><button id="btn-import-commit" disabled class="px-4 py-2 rounded bg-light-primary text-light-on-primary">Import Valid Rows</button></footer></div></div><script src="/owner-finance/runtime.js"></script></body></html>

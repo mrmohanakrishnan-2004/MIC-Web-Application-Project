@@ -1,0 +1,38 @@
+{
+  "name": "admin_web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:report": "playwright show-report",
+    "test:finance": "node tests/owner-finance/backend.mjs && node tests/owner-finance/model.mjs",
+    "test:finance:ui": "node tests/owner-finance/ui.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@playwright/test": "^1.62.0",
+    "@types/node": "^26.1.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "supabase": "^2.110.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.2.0",
+    "@mui/material": "^9.2.0",
+    "@supabase/supabase-js": "^2.110.4",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^1.24.0",
+    "react-router": "^8.2.0",
+    "react-router-dom": "^7.18.1"
+  }
+}

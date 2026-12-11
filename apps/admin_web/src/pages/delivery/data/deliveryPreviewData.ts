@@ -1,0 +1,161 @@
+import type { DeliveryHistoryActivity, DeliveryTask } from '../types/deliveryUiTypes';
+
+export const deliveryPreviewTasks: DeliveryTask[] = [
+  {
+    id: 'task-145',
+    orderId: 'MIC1-000145',
+    displayOrderId: 'MIC1-000145-D',
+    taskType: 'pickup_delivery',
+    status: 'ready_for_pickup',
+    currentStage: 'Ready for Pickup',
+    customerName: 'Kavya S',
+    customerMobile: '9000001111',
+    dressCount: 12,
+    area: 'T. Nagar',
+    branchName: 'MIC Main Branch',
+    assignedEmployeeName: 'Arun Kumar',
+    pickupLocation: {
+      label: 'Pickup Location',
+      address: '24 South Usman Road',
+      area: 'T. Nagar, Chennai - 600017',
+      mapUrl: 'https://maps.google.com/?q=24+South+Usman+Road,+T+Nagar,+Chennai',
+      latitude: 13.0416,
+      longitude: 80.2335,
+    },
+    deliveryLocation: {
+      label: 'Delivery Location',
+      address: 'MIC Main Branch',
+      area: 'T. Nagar, Chennai - 600017',
+      mapUrl: 'https://maps.google.com/?q=MIC+Main+Branch,+T+Nagar,+Chennai',
+      latitude: 13.0412,
+      longitude: 80.2341,
+    },
+  },
+  {
+    id: 'task-146',
+    orderId: 'MIC1-000146',
+    displayOrderId: 'MIC1-000146',
+    taskType: 'home_delivery',
+    status: 'in_transit',
+    currentStage: 'In Transit',
+    customerName: 'R. Balaji',
+    customerMobile: '9000002222',
+    dressCount: 8,
+    area: 'Nandanam',
+    branchName: 'MIC Main Branch',
+    assignedEmployeeName: 'Arun Kumar',
+    pickupLocation: {
+      label: 'Pickup Location',
+      address: '12 Anna Salai',
+      area: 'Nandanam, Chennai - 600035',
+      mapUrl: 'https://maps.google.com/?q=12+Anna+Salai,+Nandanam,+Chennai',
+    },
+    deliveryLocation: {
+      label: 'Delivery Location',
+      address: '86 Canal Bank Road',
+      area: 'Nandanam, Chennai - 600035',
+      mapUrl: 'https://maps.google.com/?q=86+Canal+Bank+Road,+Nandanam,+Chennai',
+    },
+  },
+  {
+    id: 'task-147',
+    orderId: 'MIC1-000147',
+    displayOrderId: 'MIC1-000147',
+    taskType: 'branch_transfer',
+    status: 'assigned',
+    currentStage: 'Assigned',
+    customerName: 'Branch Transfer Bundle',
+    dressCount: 20,
+    area: 'Vadapalani',
+    branchName: 'MIC Main Branch',
+    assignedEmployeeName: 'Arun Kumar',
+    pickupLocation: {
+      label: 'Pickup From',
+      address: 'MIC Main Branch',
+      area: 'T. Nagar, Chennai - 600017',
+    },
+    deliveryLocation: {
+      label: 'Deliver To',
+      address: 'MIC Branch 3',
+      area: 'Vadapalani, Chennai - 600026',
+    },
+  },
+];
+
+export const deliveryPreviewHistory: DeliveryHistoryActivity[] = [
+  {
+    id: 'activity-created-1',
+    activityType: 'created_order',
+    orderId: 'MIC1-000145-D',
+    taskType: 'pickup_delivery',
+    customerName: 'Ramesh Kumar',
+    customerMobile: '9876543210',
+    area: 'T. Nagar',
+    dressCount: 12,
+    bagCount: 2,
+    createdAt: 'Today, 2:10 PM',
+    createdBy: 'John Doe',
+    status: 'Created',
+  },
+  {
+    id: 'activity-created-2',
+    activityType: 'created_order',
+    orderId: 'MIC1-000148-D',
+    taskType: 'pickup_delivery',
+    customerName: 'Kavya S',
+    customerMobile: '9000001111',
+    area: 'T. Nagar',
+    dressCount: 8,
+    bagCount: 1,
+    createdAt: 'Today, 3:05 PM',
+    createdBy: 'John Doe',
+    status: 'Created',
+  },
+  {
+    id: 'activity-completed-1',
+    activityType: 'completed_order',
+    orderId: 'MIC1-000130',
+    taskType: 'pickup_delivery',
+    customerName: 'S. Anitha',
+    area: 'T. Nagar',
+    dressCount: 6,
+    bagCount: 1,
+    completedAt: 'Today, 10:40 AM',
+    status: 'Completed',
+  },
+  {
+    id: 'activity-completed-2',
+    activityType: 'completed_order',
+    orderId: 'MIC1-000132',
+    taskType: 'branch_transfer',
+    customerName: 'Branch Transfer',
+    area: 'Vadapalani',
+    dressCount: 18,
+    completedAt: 'Yesterday, 6:15 PM',
+    status: 'Completed',
+  },
+  {
+    id: 'activity-problem-1',
+    activityType: 'problem',
+    orderId: 'MIC1-000131',
+    taskType: 'home_delivery',
+    customerName: 'Customer Not Available',
+    area: 'Nandanam',
+    reportedAt: 'Today, 11:25 AM',
+    problemType: 'Customer Not Available',
+    status: 'Reported',
+  },
+];
+
+export const deliveryAreas = Array.from(
+  new Set(deliveryPreviewTasks.map((task) => task.area)),
+).map((area) => ({
+  area,
+  tasks: deliveryPreviewTasks.filter((task) => task.area === area),
+}));
+
+export const deliveryTaskById = (taskId?: string | null) =>
+  deliveryPreviewTasks.find((task) => task.id === taskId) ?? null;
+
+export const deliveryTaskByOrderId = (orderId?: string | null) =>
+  deliveryPreviewTasks.find((task) => task.orderId === orderId) ?? null;
